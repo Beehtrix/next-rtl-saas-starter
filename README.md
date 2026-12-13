@@ -136,7 +136,7 @@ src/
 - [ ] Email templates with RTL support
 - [ ] Playwright end-to-end tests in both directions
 
-Contributions are welcome. Open an issue or a pull request.
+Contributions are welcome! Read the [contributing guide](CONTRIBUTING.md) and pick a [good first issue](https://github.com/R-Kiran-Raj/next-rtl-saas-starter/labels/good%20first%20issue).
 
 ## License
 

@@ -1,0 +1,41 @@
+name: Bug report
+description: Something looks or behaves wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to /ar/dashboard
+        2. Open the sidebar on mobile
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Which language does it affect?
+      options:
+        - Arabic (RTL)
+        - English (LTR)
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 140 on macOS, Safari on iPhone 16
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Screenshots are especially helpful for layout and direction bugs.
