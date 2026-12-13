@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "title": "RTL SaaS Starter — Next.js 16 template for Arabic & English apps",
+    "description": "Production-ready Next.js 16 SaaS starter with first-class right-to-left support, Arabic/English i18n, authentication, role-based dashboard and dark mode."
+  },
+  "nav": {
+    "features": "Features",
+    "pricing": "Pricing",
+    "login": "Sign in",
+    "dashboard": "Dashboard",
+    "getStarted": "Get started"
+  },
+  "hero": {
+    "badge": "Next.js 16 · React 19 · Tailwind CSS v4",
+    "title": "Ship SaaS products that feel native in Arabic and English",
+    "subtitle": "A production-ready starter with true right-to-left layouts, locale-aware formatting, authentication and a role-based dashboard. Clone it, rename it, launch it.",
+    "primaryCta": "Try the live dashboard",
+    "secondaryCta": "View on GitHub"
+  },
+  "features": {
+    "title": "Everything you need to launch bilingual products",
+    "subtitle": "The hard parts of right-to-left products, solved once and done properly.",
+    "items": {
+      "rtl": {
+        "title": "True RTL, not mirrored CSS",
+        "body": "Logical properties throughout, so every margin, border and icon flips correctly with the dir attribute."
+      },
+      "i18n": {
+        "title": "Zero-dependency i18n",
+        "body": "Locale-prefixed routes with next/root-params, Accept-Language negotiation and a remembered language preference."
+      },
+      "auth": {
+        "title": "Secure sessions",
+        "body": "Signed, HTTP-only JWT cookies with jose, protected routes in the proxy and server-side checks in every action."
+      },
+      "dashboard": {
+        "title": "Role-based dashboard",
+        "body": "Admin and member roles, a responsive sidebar, data tables and KPI cards ready for your real data."
+      },
+      "format": {
+        "title": "Locale-aware formatting",
+        "body": "Numbers, currency, percentages and dates rendered with Intl, including Arabic-Indic digits."
+      },
+      "theme": {
+        "title": "Dark mode & great fonts",
+        "body": "System-aware theming with no flash, plus Inter and IBM Plex Sans Arabic optimised by next/font."
+      }
+    }
+  },
+  "pricing": {
+    "title": "Simple, transparent pricing",
+    "subtitle": "Example pricing section, ready to wire up to your billing provider.",
+    "perMonth": "/month",
+    "popular": "Most popular",
+    "cta": "Choose plan",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "price": 0,
+        "description": "For side projects and prototypes.",
+        "features": ["1 workspace", "Up to 3 team members", "Community support"]
+      },
+      "pro": {
+        "name": "Pro",
+        "price": 29,
+        "description": "For growing teams shipping to production.",
+        "features": [
+          "Unlimited workspaces",
+          "Up to 25 team members",
+          "Role-based access",
+          "Priority email support"
+        ]
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": 99,
+        "description": "For organisations with advanced needs.",
+        "features": [
+          "Unlimited team members",
+          "SSO & audit logs",
+          "Dedicated success manager",
+          "99.9% uptime SLA"
+        ]
+      }
+    }
+  },
+  "footer": {
+    "rights": "Open source under the MIT license.",
+    "builtBy": "Built by"
+  },
+  "auth": {
+    "title": "Welcome back",
+    "subtitle": "Sign in to your dashboard",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "invalid": "Invalid email or password.",
+    "demoTitle": "Demo accounts",
+    "demoAdmin": "Admin",
+    "demoMember": "Member",
+    "demoPassword": "Password",
+    "backHome": "Back to home"
+  },
+  "dashboard": {
+    "nav": {
+      "overview": "Overview",
+      "users": "Users",
+      "settings": "Settings",
+      "logout": "Sign out"
+    },
+    "greeting": "Welcome back, {name}",
+    "overview": {
+      "subtitle": "Here's what's happening with your product this month.",
+      "stats": {
+        "revenue": "Monthly revenue",
+        "customers": "Active customers",
+        "conversion": "Conversion rate",
+        "churn": "Churn"
+      },
+      "vsLastMonth": "vs last month",
+      "chartTitle": "Revenue over the last 12 months",
+      "activityTitle": "Recent activity",
+      "activity": [
+        "Layla Nasser accepted the workspace invitation",
+        "Pro plan upgrade for Al Noor Academy",
+        "Omar Haddad exported the monthly report",
+        "New enterprise lead from Riyadh"
+      ]
+    },
+    "users": {
+      "title": "Users",
+      "subtitle": "Manage your team members and their roles.",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "joined": "Joined",
+      "roles": { "admin": "Admin", "member": "Member" },
+      "statuses": { "active": "Active", "invited": "Invited", "suspended": "Suspended" },
+      "noAccessTitle": "Admins only",
+      "noAccessBody": "You need the admin role to manage users. Sign in with the admin demo account to see this page."
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Personalise your workspace.",
+      "profile": "Profile",
+      "language": "Language",
+      "languageHint": "The whole interface, including layout direction, switches instantly.",
+      "theme": "Theme",
+      "themeHint": "Choose light, dark or follow your system.",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    }
+  },
+  "common": {
+    "toggleTheme": "Toggle theme",
+    "switchLanguage": "Switch language",
+    "loading": "Loading…",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  }
+}

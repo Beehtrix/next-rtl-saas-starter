@@ -1,36 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# RTL SaaS Starter
 
-First, run the development server:
+**A production-ready Next.js 16 SaaS starter with first-class Arabic (RTL) and English support.**
+
+True right-to-left layouts · zero-dependency i18n · secure sessions · role-based dashboard · dark mode
+
+[![CI](https://github.com/R-Kiran-Raj/next-rtl-saas-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/R-Kiran-Raj/next-rtl-saas-starter/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)](LICENSE)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![React 19](https://img.shields.io/badge/React-19-149eca?logo=react)
+![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss)
+
+[![Deploy with Vercel](https://vercel.com/button)](<https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FR-Kiran-Raj%2Fnext-rtl-saas-starter&env=SESSION_SECRET&envDescription=Random%20string%2C%20at%20least%2032%20characters%20(openssl%20rand%20-base64%2032)>)
+
+<img src="docs/dashboard-ar.png" alt="Arabic dashboard with right-to-left layout" width="100%" />
+
+</div>
+
+## Why
+
+Most SaaS templates treat right-to-left languages as an afterthought: a `dir="rtl"` on the `<html>` tag and a pile of broken margins. This starter is built RTL-first, so every layout, icon, number and date is correct in **Arabic and English** from day one.
+
+| English (light)                                    | Arabic (light)                                 |
+| -------------------------------------------------- | ---------------------------------------------- |
+| ![English landing page](docs/landing-en-light.png) | ![Arabic users table](docs/users-ar-light.png) |
+
+## Features
+
+- **True RTL** — Tailwind logical utilities (`ms-*`, `ps-*`, `start-*`, `border-e`, `text-start`) everywhere, directional icons flip with `rtl:rotate-180`, and the mobile drawer slides in from the correct side.
+- **Zero-dependency i18n** — locale-prefixed routes (`/en`, `/ar`) powered by Next.js `next/root-params`, `Accept-Language` negotiation, and a remembered language cookie. Typed JSON dictionaries, rendered on the server.
+- **Locale-aware formatting** — numbers, currency, percentages, relative times and dates via `Intl`, including Arabic-Indic digits (configurable per locale).
+- **Secure sessions** — signed HS256 JWTs in HTTP-only cookies using [`jose`](https://github.com/panva/jose), optimistic route protection in `proxy.ts`, and server-side verification in every page and action.
+- **Role-based dashboard** — admin and member roles, KPI cards, a revenue chart, an activity feed, a users table and a settings page.
+- **Cache Components ready** — built for Next.js 16 with `cacheComponents` and Partial Prerendering: static shells render instantly and session data streams in behind `<Suspense>`.
+- **Dark mode** — system-aware theming with `next-themes` and no flash on load.
+- **Great typography** — Inter for Latin and IBM Plex Sans Arabic, optimised by `next/font`.
+- **Quality gates** — strict TypeScript, ESLint, Vitest unit tests and GitHub Actions CI.
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/R-Kiran-Raj/next-rtl-saas-starter.git
+cd next-rtl-saas-starter
+pnpm install
+cp .env.example .env.local   # set SESSION_SECRET (openssl rand -base64 32)
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). You'll be redirected to `/en` or `/ar` based on your browser language.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Demo accounts** (password `demo1234`):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Role   | Email             |
+| ------ | ----------------- |
+| Admin  | `admin@demo.dev`  |
+| Member | `member@demo.dev` |
 
-## Learn More
+Members can use the dashboard but see an "Admins only" screen on the Users page.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+├── proxy.ts                    # locale redirects + optimistic auth checks
+├── actions/auth.ts             # login / logout / language server actions
+├── app/[lang]/
+│   ├── layout.tsx              # <html lang dir>, fonts, theme provider
+│   ├── page.tsx                # marketing landing page
+│   ├── login/                  # sign-in page and form
+│   └── dashboard/              # overview, users (admin only), settings
+├── components/                 # dashboard shell, locale switcher, theme controls
+├── i18n/
+│   ├── config.ts               # locales, direction, Accept-Language negotiation
+│   ├── get-dictionary.ts       # server-side dictionary loader (next/root-params)
+│   └── dictionaries/{en,ar}.json
+└── lib/
+    ├── auth.ts                 # getCurrentUser / requireUser (data access layer)
+    ├── session.ts              # JWT sign + verify
+    ├── format.ts               # Intl helpers
+    └── users.ts                # demo user store, replace with your database
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Common tasks
 
-## Deploy on Vercel
+**Add a language.** Add the code to `locales` and `localeMeta` in `src/i18n/config.ts` (with `dir: "rtl"` for Hebrew, Persian or Urdu), create `src/i18n/dictionaries/<code>.json`, and register it in `get-dictionary.ts`. TypeScript will flag any missing keys.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Use Western digits in Arabic.** Change `numberingSystem` for `ar` from `"arab"` to `"latn"` in `src/i18n/config.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Connect a real database.** Replace the functions in `src/lib/users.ts` (`findUserById`, `verifyCredentials`, `listUsers`) with Prisma, Drizzle, Supabase or your API, and hash passwords with `bcrypt` or `argon2`. Nothing else needs to change.
+
+**Writing RTL-safe styles.** Prefer `ms-4` over `ml-4`, `ps-4` over `pl-4`, `start-0` over `left-0`, `border-e` over `border-r` and `text-start` over `text-left`. Wrap LTR content such as emails, code and URLs in `<bdi dir="ltr">`.
+
+## Scripts
+
+| Command          | Description                        |
+| ---------------- | ---------------------------------- |
+| `pnpm dev`       | Start the dev server               |
+| `pnpm build`     | Production build                   |
+| `pnpm start`     | Serve the production build         |
+| `pnpm lint`      | ESLint                             |
+| `pnpm typecheck` | Generate route types and run `tsc` |
+| `pnpm test`      | Run unit tests with Vitest         |
+
+## Roadmap
+
+- [ ] OAuth providers (Google, GitHub) via Auth.js
+- [ ] Stripe billing for the pricing plans
+- [ ] Prisma + PostgreSQL adapter
+- [ ] Email templates with RTL support
+- [ ] Playwright end-to-end tests in both directions
+
+Contributions are welcome. Open an issue or a pull request.
+
+## License
+
+[MIT](LICENSE) © [Kiran Raj R](https://github.com/R-Kiran-Raj)
