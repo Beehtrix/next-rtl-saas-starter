@@ -23,7 +23,7 @@
     "items": {
       "rtl": {
         "title": "True RTL, not mirrored CSS",
-        "body": "Logical properties throughout, so every margin, border and icon flips correctly with the dir attribute."
+        "body": "Logical properties throughout, so every margin, border and icon flips correctly, plus Intl formatting with Arabic-Indic digits."
       },
       "i18n": {
         "title": "Zero-dependency i18n",
@@ -37,9 +37,9 @@
         "title": "Role-based dashboard",
         "body": "Admin and member roles, a responsive sidebar, data tables and KPI cards ready for your real data."
       },
-      "format": {
-        "title": "Locale-aware formatting",
-        "body": "Numbers, currency, percentages and dates rendered with Intl, including Arabic-Indic digits."
+      "ai": {
+        "title": "Bilingual AI assistant",
+        "body": "Streaming chat with the Vercel AI SDK that replies in the user's language and renders mixed Arabic/English Markdown correctly."
       },
       "theme": {
         "title": "Dark mode & great fonts",
@@ -105,9 +105,30 @@
   "dashboard": {
     "nav": {
       "overview": "Overview",
+      "assistant": "AI assistant",
       "users": "Users",
       "settings": "Settings",
       "logout": "Sign out"
+    },
+    "assistant": {
+      "title": "AI assistant",
+      "subtitle": "Ask anything in Arabic or English. Replies follow your language.",
+      "placeholder": "Message the assistant… (Enter to send, Shift+Enter for a new line)",
+      "send": "Send",
+      "stop": "Stop",
+      "newChat": "New chat",
+      "demoBadge": "Demo mode",
+      "demoHint": "No OPENAI_API_KEY is set, so replies are scripted. Add a key to chat with a real model.",
+      "emptyTitle": "How can I help today?",
+      "emptyBody": "Try one of these, or write your own message in either language.",
+      "suggestions": [
+        "Summarise this month's KPIs for my team",
+        "اكتب رسالة ترحيب للعملاء الجدد",
+        "How do I add a new language to this starter?",
+        "ما الفرق بين الخصائص المنطقية والفيزيائية في CSS؟"
+      ],
+      "error": "Something went wrong while generating a reply.",
+      "retry": "Try again"
     },
     "greeting": "Welcome back, {name}",
     "overview": {

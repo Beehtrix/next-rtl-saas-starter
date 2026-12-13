@@ -6,7 +6,7 @@ import {
   LayoutDashboard,
   Moon,
   ShieldCheck,
-  Sigma,
+  Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 import { GithubIcon } from "@/components/github-icon";
@@ -23,7 +23,7 @@ const featureIcons = {
   i18n: Globe2,
   auth: ShieldCheck,
   dashboard: LayoutDashboard,
-  format: Sigma,
+  ai: Sparkles,
   theme: Moon,
 } as const;
 

@@ -12,6 +12,9 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@ai-sdk/openai": "^4.0.134",
+    "@ai-sdk/react": "^4.0.201",
+    "ai": "^7.1.5",
     "clsx": "^2.1.1",
     "jose": "^6.3.1",
     "lucide-react": "^1.91.0",
@@ -20,6 +23,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",
+    "streamdown": "^2.8.2",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
   },

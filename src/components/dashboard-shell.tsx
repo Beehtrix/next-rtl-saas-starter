@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutDashboard, Menu, Settings, Users, X } from "lucide-react";
+import { LayoutDashboard, Menu, Settings, Sparkles, Users, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 
-type NavLabels = { overview: string; users: string; settings: string };
+type NavLabels = { overview: string; assistant: string; users: string; settings: string };
 
 export function DashboardShell({
   locale,
@@ -29,6 +29,7 @@ export function DashboardShell({
   const base = `/${locale}/dashboard`;
   const items = [
     { href: base, label: nav.overview, icon: LayoutDashboard },
+    { href: `${base}/assistant`, label: nav.assistant, icon: Sparkles },
     { href: `${base}/users`, label: nav.users, icon: Users },
     { href: `${base}/settings`, label: nav.settings, icon: Settings },
   ];

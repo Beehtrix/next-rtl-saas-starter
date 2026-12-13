@@ -4,7 +4,7 @@
 
 **A production-ready Next.js 16 SaaS starter with first-class Arabic (RTL) and English support.**
 
-True right-to-left layouts · zero-dependency i18n · secure sessions · role-based dashboard · dark mode
+True right-to-left layouts · bilingual AI assistant · zero-dependency i18n · secure sessions · role-based dashboard · dark mode
 
 [![CI](https://github.com/R-Kiran-Raj/next-rtl-saas-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/R-Kiran-Raj/next-rtl-saas-starter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)](LICENSE)
@@ -12,7 +12,7 @@ True right-to-left layouts · zero-dependency i18n · secure sessions · role-ba
 ![React 19](https://img.shields.io/badge/React-19-149eca?logo=react)
 ![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss)
 
-[![Deploy with Vercel](https://vercel.com/button)](<https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FR-Kiran-Raj%2Fnext-rtl-saas-starter&env=SESSION_SECRET&envDescription=Random%20string%2C%20at%20least%2032%20characters%20(openssl%20rand%20-base64%2032)>)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FR-Kiran-Raj%2Fnext-rtl-saas-starter&env=SESSION_SECRET,OPENAI_API_KEY&envDescription=SESSION_SECRET%3A%2032%2B%20random%20characters.%20OPENAI_API_KEY%3A%20optional%2C%20leave%20empty%20for%20demo%20mode.)
 
 <img src="docs/dashboard-ar.png" alt="Arabic dashboard with right-to-left layout" width="100%" />
 
@@ -26,8 +26,24 @@ Most SaaS templates treat right-to-left languages as an afterthought: a `dir="rt
 | -------------------------------------------------- | ---------------------------------------------- |
 | ![English landing page](docs/landing-en-light.png) | ![Arabic users table](docs/users-ar-light.png) |
 
+## Bilingual AI assistant
+
+Most AI chat interfaces break in Arabic: bubbles sit on the wrong side, mixed Arabic/English sentences get scrambled, and code blocks flip. The built-in assistant gets this right:
+
+- **Replies in the user's language**, whatever language the interface is in.
+- **Per-paragraph direction** with `unicode-bidi: plaintext`, so an Arabic answer inside the English UI (or the reverse) lays out correctly, line by line.
+- **Code always left-to-right**, even inside Arabic answers.
+- **Streaming Markdown** with [Streamdown](https://github.com/vercel/streamdown) and the [Vercel AI SDK](https://ai-sdk.dev), with stop, retry and new-chat controls.
+- **Safe by default**: authenticated route, per-user rate limiting, message validation and history/size limits.
+- **Works without an API key**: a demo mode streams scripted replies through the same AI SDK pipeline, so the live demo and every contributor's local setup just work.
+
+![English interface answering an Arabic question](docs/assistant-mixed.png)
+
+Set `OPENAI_API_KEY` (and optionally `OPENAI_MODEL`) to use a real model. To switch provider, change `getChatModel()` in `src/lib/ai.ts` to any [AI SDK provider](https://ai-sdk.dev/providers) such as Anthropic, Google or Mistral.
+
 ## Features
 
+- **Bilingual AI assistant** — see above.
 - **True RTL** — Tailwind logical utilities (`ms-*`, `ps-*`, `start-*`, `border-e`, `text-start`) everywhere, directional icons flip with `rtl:rotate-180`, and the mobile drawer slides in from the correct side.
 - **Zero-dependency i18n** — locale-prefixed routes (`/en`, `/ar`) powered by Next.js `next/root-params`, `Accept-Language` negotiation, and a remembered language cookie. Typed JSON dictionaries, rendered on the server.
 - **Locale-aware formatting** — numbers, currency, percentages, relative times and dates via `Intl`, including Arabic-Indic digits (configurable per locale).
@@ -65,17 +81,22 @@ Members can use the dashboard but see an "Admins only" screen on the Users page.
 src/
 ├── proxy.ts                    # locale redirects + optimistic auth checks
 ├── actions/auth.ts             # login / logout / language server actions
-├── app/[lang]/
-│   ├── layout.tsx              # <html lang dir>, fonts, theme provider
-│   ├── page.tsx                # marketing landing page
-│   ├── login/                  # sign-in page and form
-│   └── dashboard/              # overview, users (admin only), settings
-├── components/                 # dashboard shell, locale switcher, theme controls
+├── app/
+│   ├── api/chat/route.ts       # streaming AI endpoint (auth, rate limit, validation)
+│   └── [lang]/
+│       ├── layout.tsx          # <html lang dir>, fonts, theme provider
+│       ├── page.tsx            # marketing landing page
+│       ├── login/              # sign-in page and form
+│       └── dashboard/          # overview, AI assistant, users (admin only), settings
+├── components/                 # dashboard shell, chat, locale switcher, theme controls
 ├── i18n/
 │   ├── config.ts               # locales, direction, Accept-Language negotiation
 │   ├── get-dictionary.ts       # server-side dictionary loader (next/root-params)
 │   └── dictionaries/{en,ar}.json
 └── lib/
+    ├── ai.ts                   # model selection and assistant instructions
+    ├── ai-demo.ts              # scripted demo model (no API key needed)
+    ├── rate-limit.ts           # in-memory per-user rate limiter
     ├── auth.ts                 # getCurrentUser / requireUser (data access layer)
     ├── session.ts              # JWT sign + verify
     ├── format.ts               # Intl helpers
@@ -105,6 +126,10 @@ src/
 
 ## Roadmap
 
+- [x] Bilingual AI assistant with streaming and demo mode
+- [ ] AI tool calling over dashboard data ("show me last month's churn")
+- [ ] Persist chat history per user
+- [ ] AI script that translates missing dictionary keys
 - [ ] OAuth providers (Google, GitHub) via Auth.js
 - [ ] Stripe billing for the pricing plans
 - [ ] Prisma + PostgreSQL adapter

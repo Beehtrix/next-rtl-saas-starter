@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@source "../../node_modules/streamdown/dist/*.js";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
@@ -8,10 +10,20 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
   --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-accent: var(--accent);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: #dc2626;
+  --radius-lg: var(--radius);
   --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -24,7 +36,7 @@
   --border: #e4e8ef;
   --primary: #0f766e;
   --primary-foreground: #ffffff;
-  --accent: #f59e0b;
+  --radius: 0.625rem;
 }
 
 .dark {
@@ -36,7 +48,6 @@
   --border: #1f2937;
   --primary: #2dd4bf;
   --primary-foreground: #04201d;
-  --accent: #fbbf24;
 }
 
 html {
@@ -55,4 +66,27 @@ body {
 html[lang="ar"] body {
   font-family: var(--font-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   line-height: 1.7;
+}
+
+/*
+ * Mixed Arabic/English chat output: each block resolves its own direction from
+ * its first strong character, while code always stays left-to-right.
+ */
+.chat-markdown :where(p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th) {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+.chat-markdown :where(pre, code) {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
+.chat-markdown > :first-child {
+  margin-top: 0;
+}
+
+.chat-markdown > :last-child {
+  margin-bottom: 0;
 }
